@@ -1,5 +1,7 @@
-package com.bkuc.mykotlin
+package com.bkuc.mykotlin.data.repository
 
+import com.bkuc.mykotlin.data.model.ShortVideo
+import com.bkuc.mykotlin.data.model.ShortsPage
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException

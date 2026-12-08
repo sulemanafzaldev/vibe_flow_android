@@ -1,4 +1,4 @@
-package com.bkuc.mykotlin
+package com.bkuc.mykotlin.data.model
 
 data class ShortVideo(
     val id: Long,

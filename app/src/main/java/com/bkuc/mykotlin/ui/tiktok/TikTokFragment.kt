@@ -1,4 +1,4 @@
-package com.bkuc.mykotlin
+package com.bkuc.mykotlin.ui.tiktok
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -14,6 +14,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.viewpager2.widget.ViewPager2
 import com.bkuc.mykotlin.databinding.FragmentTiktokBinding
+import com.bkuc.mykotlin.data.model.ShortVideo
+import com.bkuc.mykotlin.data.model.TikTokUiState
 
 class TikTokFragment : Fragment() {
     private var _binding: FragmentTiktokBinding? = null
@@ -22,11 +24,7 @@ class TikTokFragment : Fragment() {
     private lateinit var videoAdapter: TikTokAdapter
     private var pagerCallback: ViewPager2.OnPageChangeCallback? = null
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentTiktokBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -58,8 +56,7 @@ class TikTokFragment : Fragment() {
                 }
             }
         }
-        binding.tiktokPager.registerOnPageChangeCallback(requireNotNull(pagerCallback))
-
+        binding.tiktokPager.registerOnPageChangeCallback(pagerCallback!!)
         viewModel.uiState.observe(viewLifecycleOwner, ::render)
     }
 
@@ -119,7 +116,5 @@ class TikTokFragment : Fragment() {
         super.onDestroyView()
     }
 
-    companion object {
-        const val TAG = "fragment_tiktok"
-    }
+    companion object { const val TAG = "fragment_tiktok" }
 }

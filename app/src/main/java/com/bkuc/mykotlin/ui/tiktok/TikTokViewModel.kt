@@ -1,10 +1,14 @@
-package com.bkuc.mykotlin
+package com.bkuc.mykotlin.ui.tiktok
 
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.bkuc.mykotlin.data.model.ShortVideo
+import com.bkuc.mykotlin.data.model.TikTokUiState
+import com.bkuc.mykotlin.data.repository.SavedVideosRepository
+import com.bkuc.mykotlin.data.repository.ShortsRepository
 import java.util.concurrent.Executors
 
 class TikTokViewModel : ViewModel() {
@@ -38,7 +42,9 @@ class TikTokViewModel : ViewModel() {
                 mainHandler.post {
                     val latest = _uiState.value ?: TikTokUiState()
                     val knownIds = latest.videos.mapTo(mutableSetOf()) { it.id }
-                    val newVideos = page.videos.filter { knownIds.add(it.id) }
+                    val newVideos = page.videos
+                        .filter { knownIds.add(it.id) }
+                        .map { it.copy(isSaved = SavedVideosRepository.isSaved(it.id)) }
                     _uiState.value = latest.copy(
                         videos = latest.videos + newVideos,
                         isInitialLoading = false,
@@ -72,7 +78,10 @@ class TikTokViewModel : ViewModel() {
         video.copy(isLiked = liked, likesCount = (video.likesCount + if (liked) 1 else -1).coerceAtLeast(0))
     }
 
-    fun toggleSaved(videoId: Long) = updateVideo(videoId) { it.copy(isSaved = !it.isSaved) }
+    fun toggleSaved(videoId: Long) {
+        val saved = SavedVideosRepository.toggle(videoId)
+        updateVideo(videoId) { it.copy(isSaved = saved) }
+    }
 
     fun toggleFollow(videoId: Long) = updateVideo(videoId) { it.copy(isFollowing = !it.isFollowing) }
 

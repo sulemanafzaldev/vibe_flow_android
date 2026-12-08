@@ -1,4 +1,4 @@
-package com.bkuc.mykotlin
+package com.bkuc.mykotlin.ui.tiktok
 
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
@@ -8,7 +8,10 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import coil3.load
 import coil3.request.crossfade
+import coil3.request.error
 import coil3.request.placeholder
+import com.bkuc.mykotlin.R
+import com.bkuc.mykotlin.data.model.ShortVideo
 import com.bkuc.mykotlin.databinding.ItemTiktokVideoBinding
 
 class TikTokAdapter(
