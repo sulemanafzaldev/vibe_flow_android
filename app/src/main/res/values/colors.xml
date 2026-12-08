@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="vibe_background">#FF0D0C11</color>
+    <color name="vibe_surface">#FF19171F</color>
+    <color name="vibe_surface_raised">#FF211E29</color>
+    <color name="vibe_border">#FF302C38</color>
+    <color name="vibe_text">#FFF7F5FA</color>
+    <color name="vibe_muted">#FFA6A1B0</color>
+    <color name="vibe_violet">#FF9B72F2</color>
+    <color name="vibe_violet_soft">#FFB895FF</color>
+    <color name="vibe_tiktok">#FF67DBE8</color>
+    <color name="vibe_instagram">#FFFF6EAA</color>
+    <color name="vibe_youtube">#FFFF5B67</color>
+    <color name="vibe_nav_active">#FF4D377B</color>
+</resources>

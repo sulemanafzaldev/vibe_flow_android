@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_nav_panel"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="26dp">
+    <View android:layout_width="38dp" android:layout_height="4dp" android:layout_gravity="center_horizontal" android:background="@drawable/bg_sheet_handle" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:fontFamily="sans-serif-medium" android:text="Vibe AI support" android:textColor="@color/vibe_text" android:textSize="20sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:layout_marginBottom="16dp" android:text="Offline demo assistant · connect an AI service for live answers" android:textColor="@color/vibe_muted" android:textSize="12sp" />
+    <EditText android:id="@+id/support_question" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_chip_default" android:hint="Ask about VibeFlow..." android:imeOptions="actionSend" android:inputType="textCapSentences" android:paddingStart="15dp" android:paddingEnd="15dp" android:singleLine="true" android:textColor="@color/vibe_text" android:textColorHint="@color/vibe_muted" android:textSize="13sp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/support_send" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:backgroundTint="@color/vibe_violet" android:text="Send" android:textColor="@color/white" />
+</LinearLayout>

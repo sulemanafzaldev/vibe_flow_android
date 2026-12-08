@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="Home" />
+    <item android:id="@+id/nav_tiktok" android:icon="@drawable/ic_tiktok" android:title="TikTok" />
+    <item android:id="@+id/nav_instagram" android:icon="@drawable/ic_instagram" android:title="Instagram" />
+    <item android:id="@+id/nav_youtube" android:icon="@drawable/ic_youtube" android:title="YouTube" />
+</menu>

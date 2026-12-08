@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MyKotlin" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:colorAccent">@color/vibe_violet</item>
+        <item name="android:statusBarColor">#0D0C11</item>
+        <item name="android:navigationBarColor">#0D0C11</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
