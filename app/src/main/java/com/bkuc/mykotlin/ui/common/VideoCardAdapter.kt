@@ -79,7 +79,12 @@ object VideoCardActions {
 
         binding.actionPlay.setOnClickListener {
             dialog.dismiss()
-            Toast.makeText(context, "Video player is the next screen to build", Toast.LENGTH_SHORT).show()
+            val playbackUrl = video.playbackUrl
+            if (playbackUrl.isNullOrBlank()) {
+                Toast.makeText(context, "This demo card does not include a playable video URL yet", Toast.LENGTH_SHORT).show()
+            } else {
+                VideoPlaybackDialog.show(context, playbackUrl)
+            }
         }
         binding.actionSave.setOnClickListener {
             val saved = onToggleSaved()

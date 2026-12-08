@@ -24,6 +24,25 @@ class TikTokFragment : Fragment() {
     private lateinit var videoAdapter: TikTokAdapter
     private var pagerCallback: ViewPager2.OnPageChangeCallback? = null
 
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!::videoAdapter.isInitialized) return
+        if (hidden) videoAdapter.pausePlayback()
+        else if (_binding != null) videoAdapter.playAt(binding.tiktokPager.currentItem)
+    }
+
+    override fun onPause() {
+        if (::videoAdapter.isInitialized) videoAdapter.pausePlayback()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::videoAdapter.isInitialized && !isHidden && _binding != null) {
+            videoAdapter.playAt(binding.tiktokPager.currentItem)
+        }
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentTiktokBinding.inflate(inflater, container, false)
         return binding.root
@@ -43,7 +62,6 @@ class TikTokFragment : Fragment() {
                 viewModel.toggleFollow(video.id)
                 Toast.makeText(requireContext(), if (video.isFollowing) "Unfollowed ${video.sourceName}" else "Following ${video.sourceName}", Toast.LENGTH_SHORT).show()
             },
-            onOpenVideo = ::openVideo,
             onMore = ::showVideoOptions
         )
         binding.tiktokPager.orientation = ViewPager2.ORIENTATION_VERTICAL
@@ -51,6 +69,7 @@ class TikTokFragment : Fragment() {
         binding.tiktokRetry.setOnClickListener { viewModel.retry() }
         pagerCallback = object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
+                videoAdapter.playAt(position)
                 if (videoAdapter.itemCount > 0 && position >= videoAdapter.itemCount - 2) {
                     viewModel.loadNextPage()
                 }
@@ -62,6 +81,7 @@ class TikTokFragment : Fragment() {
 
     private fun render(state: TikTokUiState) {
         videoAdapter.submitVideos(state.videos)
+        if (state.videos.isNotEmpty()) videoAdapter.playAt(binding.tiktokPager.currentItem)
         binding.tiktokPager.isVisible = state.videos.isNotEmpty()
         binding.tiktokLoading.isVisible = state.isInitialLoading || state.isLoadingMore
         val showEmptyMessage = state.videos.isEmpty() && !state.isInitialLoading && state.error == null
@@ -111,6 +131,7 @@ class TikTokFragment : Fragment() {
     override fun onDestroyView() {
         pagerCallback?.let(binding.tiktokPager::unregisterOnPageChangeCallback)
         pagerCallback = null
+        videoAdapter.release()
         binding.tiktokPager.adapter = null
         _binding = null
         super.onDestroyView()

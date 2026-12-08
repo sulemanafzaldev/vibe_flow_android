@@ -12,6 +12,14 @@
         android:scaleType="centerCrop"
         android:src="@drawable/vibeflow_tiktok_coast" />
 
+    <WebView
+        android:id="@+id/tiktok_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"

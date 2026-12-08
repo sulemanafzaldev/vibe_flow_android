@@ -12,5 +12,6 @@ data class VibeVideo(
     val category: String,
     val artworkKey: String,
     val artworkCaption: String,
-    val portrait: Boolean = false
+    val portrait: Boolean = false,
+    val playbackUrl: String? = null
 )
